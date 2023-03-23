@@ -144,4 +144,68 @@ Now we should be ready for the next part.
 
 ## Without Docker
 
-Documentation in progress. If you're courageous, basically the steps are to setup a PostgreSQL and Redis server, install the bot using Poetry, configure environment variables and run the bot using `python3 -m ballsdex`. The program will yell at you saying what environment variables are missing.
+1. Install [PostgreSQL](https://www.postgresql.org/download/) and turn the server on.
+2. Install [Redis server](https://redis.io/docs/getting-started/installation/) and turn it on.
+3. Install [poetry](https://python-poetry.org/)
+4. Install [Python 3.10](https://www.python.org/downloads/) at least
+5. Open a command prompt and navigate to the bot's folder
+   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
+   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
+6. Run `poetry install`
+
+# 6. Run the bot
+
+## With Docker
+
+1. Open a command prompt and navigate to the bot's folder
+   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
+   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
+2. Run `docker compose up`. This will start all services and show the logs live in the console. If you close the console, the bot will be shut down.
+   - If you run `docker compose up -d`, you will be running in detached mode. You can close the window safely, and the bot will continue running. You can use `docker compose logs -f` to view the logs.
+
+### Shutdown or restart the bot
+
+1. Open a command prompt and navigate to the bot's folder
+   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
+   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
+2. Type `docker compose down` and wait for all services to go down.
+3. If you're restarting, simply type `docker compose up` again. **Do not use `docker compose restart` as it does not reload some elements.**
+
+## Without Docker
+
+1. Open a command prompt and navigate to the bot's folder
+   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
+   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
+2. Run `poetry shell`
+3. Export the `BALLSDEXBOT_DB_URL` environment var so that it points to your PostgreSQL server (for instance `postgres://ballsdex:password@localhost:5432/ballsdex`)
+4. Export the `BALLSDEXBOT_REDIS_URL` environment var so that it points to your Redis server (for instance `redis://127.0.0.1`)
+5. Export the environment vars defined in the `.env` file. Do it manually or check [this post](https://stackoverflow.com/q/19331497).
+6. Start the bot with `python3 -m ballsdex`.
+   - You can look for additional starting options by running `python3 -m ballsdex -h`, there's a full CLI available!
+7. Start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
+
+### Shutdown or restart the bot
+
+Just hit `Ctrl+C`.
+
+# 7. Updating the bot
+
+Note: this only works for git installs. If you installed using a downloaded zip file, you cannot update until you migrate to git.
+
+1. Open a command prompt and navigate to the bot's folder
+   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
+   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
+2. Run `git pull` and wait for the changes to be pulled.
+   - If you encounter an error, which may happen when you're editing the source files, run `git reset --hard HEAD` to reset all changes done, then run `git pull again`
+
+Next, build the bot and restart it following your case:
+
+## With Docker
+
+1. Build the code with `docker compose build`
+2. Reboot with `docker compose down` then `docker compose up`
+
+## Without Docker
+
+1. Check for new requirements by running `poetry install`
+2. Shut down the bot with Ctrl+C, and restart the same way as usual
