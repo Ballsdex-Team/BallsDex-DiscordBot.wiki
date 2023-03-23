@@ -190,7 +190,7 @@ Just hit `Ctrl+C`.
 
 # 7. Updating the bot
 
-Note: this only works for git installs. If you installed using a downloaded zip file, you cannot update until you migrate to git.
+Note: this only works for git installs. If you installed using a downloaded zip file, [migrate to a git install now](https://github.com/laggron42/BallsDex-DiscordBot/wiki/Migrating-to-a-git-install).
 
 1. Open a command prompt and navigate to the bot's folder
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
