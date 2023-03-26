@@ -40,99 +40,7 @@ A folder named `BallsDex-DiscordBot` should have appeared. If not, right-click a
 
 A folder named `BallsDex-DiscordBot` should have appeared.
 
-# 4. Configure the bot
-
-For this step, you will need to put various configuration options in a file named `.env`.
-
-## Creating the `.env` file
-
-### Windows
-
-1. Inside the file explorer, you must enable the options to show hidden files and extensions.
-   ![image](https://user-images.githubusercontent.com/23153234/215273814-d72c2aee-b7aa-48e3-9cf5-51940eeec740.png)
-2. Right click and choose "New > Text document". Name it `.env`
-3. It will be renamed `.env.txt` automatically. Rename it and remove the `.txt` in the name.
-4. Open this file with Notepad
-5. Paste the following content:
-   ```
-   BALLSDEXBOT_TOKEN=
-   POSTGRES_PASSWORD=
-   BALLSDEXBOT_ADMIN_GUILDS=
-   BALLSDEXBOT_ROOT_ROLES=
-   BALLSDEXBOT_ADMIN_ROLES=
-   ```
-
-Don't close the file yet, we are going to change some things.
-
-### macOS
-
-1. Open the Notepad app
-2. Paste the following content:
-   ```
-   BALLSDEXBOT_TOKEN=
-   POSTGRES_PASSWORD=
-   BALLSDEXBOT_ADMIN_GUILDS=
-   BALLSDEXBOT_ROOT_ROLES=
-   BALLSDEXBOT_ADMIN_ROLES=
-   ```
-3. Save the file inside the `BallsDex-DiscordBot` folder created previously
-   - You must name it `.env` and erase the `.txt` at the end.
-   - Choose the option to save as type `All files (*)`. **Do not choose `Text documents (*.txt)`**
-   - You will see a warning about system files. **Confirm and click "Use ".""**.
-
-Don't close the file yet, we are going to change some things.
-
-### Linux
-
-First of all I admire you.
-
-I guess you know what you're doing. Basically, create a file named `.env` using the editor of your choice, like vim if you're a chad, or Kate if you're a sane person.
-
-It must be placed at the root of the `BallsDex-DiscordBot` folder.
-
-Make sure the file is not automatically renamed to `.env.txt`.
-
-Paste the following content, then follow the next instructions.
-
-```
-BALLSDEXBOT_TOKEN=
-POSTGRES_PASSWORD=
-BALLSDEXBOT_ADMIN_GUILDS=
-BALLSDEXBOT_ROOT_ROLES=
-BALLSDEXBOT_ADMIN_ROLES=
-```
-
-## Filling the values
-
-1. First, go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `BALLSDEXBOT_TOKEN=`
-
-   > **Warning: Do not share your token!** It is the password of your bot, and allows anyone full access to its account if shared. Be sure to keep it secure, and immediately reset if you think it leaked.
-
-2. For the second value, it's the database password, you need to write something random. Literally roll your head on the keyboard, write anything as long as it doesn't contain spaces and stays on a single line.
-
-3. `BALLSDEXBOT_ADMIN_GUILDS` is for the servers where you want to enable the `/admin` command. Copy the IDs of the servers you want, and paste them. If you have multiple servers, separate IDs by commas.
-
-4. `BALLSDEXBOT_ROOT_ROLES` is for the roles IDs which will get **full** access to the `/admin` command, granting the ability to spawn or give balls and control blacklist. If you have multiple roles, separate IDs by commas.
-
-5. `BALLSDEXBOT_ADMIN_ROLES` is for the role IDs which will get **partial** access to the `/admin` command. Their access will be limited to blacklist control and seeing shared servers. If you have multiple roles, separate IDs by commas.
-
-> **General notice about IDs**
->
-> To obtain an ID, [enable developer mode](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-) and right click a server or a role, then select "Copy ID".
->
-> If you have just one ID, paste it right after the equal character:
-> ```
-> BALLSDEXBOT_ADMIN_GUILDS=1067120173812818020
-> ```
->
-> If you have multiple IDs, they should be formatted like this:
-> ```
-> BALLSDEXBOT_ADMIN_GUILDS=631149667085844520,1018541369087766539
-> ```
-
-Now we should be ready for the next part.
-
-# 5. Installing the bot
+# 4. Installing the bot
 
 ## With Docker (recommended)
 
@@ -152,6 +60,69 @@ Now we should be ready for the next part.
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 6. Run `poetry install`
+
+# 5. Configure the bot
+
+## Generate the configuration file
+
+We will need to run the bot at least once to make the bot create the configuration file template.
+
+1. Open a command prompt and navigate to the bot's folder
+   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
+   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
+2. Type `docker compose build`. This will take a while
+3. Type `docker compose up bot`. This may also take a while the first time.
+4. Wait for the bot to start until this appears
+   
+   ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
+
+5. Exit by hitting `Ctrl+C`
+6. Make sure the bot is fully shut down by typing `docker compose down`
+
+## Filling the values
+
+Open the `config.yml` file with the editor of your choice. Notepad and TextEdit are good enough native solutions.
+
+> **Note:** In YAML files, everything after a # is a comment. Those lines are here to document and help you understand the possible values.
+
+1. Go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `discord-token: `. Make sure that there is a space between `discord-token:` and your token, otherwise it will not work.
+
+   > **Warning: Do not share your token!** It is the password of your bot, and allows anyone full access to its account if shared. Be sure to keep it secure, and immediately reset if you think it leaked.
+
+2. The `about` section defines a few traits of the `/about` command. Feel free to change the `description` and the `discord-invite`.
+
+3. You can change `collectible-name` which will replace the word `countryball` in the bot. For instance if you set "rock", the bot will say "A wild rock spawned!" 
+
+4. `bot-name` is used in various places like `/about` or `/balls completion`.
+
+5. The `admin` section configures the `/admin` command. This command is only enabled in specific servers for specific roles.
+
+   1. `guild-ids` is for the servers where you want to enable the `/admin` command. Copy the IDs of the servers you want, and paste them
+
+   2. `root-role-ids` is for the roles IDs which will get **full** access to the `/admin` command, granting the ability to spawn or give balls and control blacklist.
+
+   3. `admin-role-ids` is for the role IDs which will get **partial** access to the `/admin` command. Their access will be limited to blacklist control and seeing shared servers.
+
+   > **General notice about IDs**
+   >
+   > To obtain an ID, [enable developer mode](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-) and right click a server or a role, then select "Copy ID".
+   >
+   > If you have just one ID, put it like this (for instance guild IDs)
+   > ```yaml
+   > guild-ids:
+   >   - 1049118743101452329
+   > ```
+   >
+   > If you have multiple IDs, they should be placed like this (for instance role IDs here):
+   > ```yaml
+   > root-role-ids:
+   >   - 1049119446372986921
+   >   - 1049119786988212296
+   > ```
+
+*Unless you know about Prometheus and Grafana, you can leave the other stuff as they are.*
+
+Now we should be ready for the next part.
 
 # 6. Run the bot
 
