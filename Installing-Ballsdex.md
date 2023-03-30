@@ -190,6 +190,7 @@ prometheus:
   host: "0.0.0.0"
   port: 15260
 ```
+</details>
 
 Now we should be ready for the next part.
 
