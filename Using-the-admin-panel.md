@@ -39,9 +39,9 @@ Let's go fill the values
 
      ![image](https://user-images.githubusercontent.com/23153234/227786023-14f31ea4-6df4-461d-9700-9b5f91131ad2.png)
 
-  2. Add an antislash `/` character before your emoji. The image should disappear and show the text name of the emoji instead.
+  2. Add an antislash `\` character before your emoji. The image should disappear and show the text name of the emoji instead.
 
-     ![image](https://user-images.githubusercontent.com/23153234/227786067-a0c41c5b-dfc0-4f4c-afd5-3ba660c8f073.png)
+     ![image](https://user-images.githubusercontent.com/23153234/229498857-3f31c505-d0cf-4fc9-92d5-7f1f670ae00d.png)
 
   3. Send the message. The ID is a number between 17 and 19 characters as highlighted.
 
