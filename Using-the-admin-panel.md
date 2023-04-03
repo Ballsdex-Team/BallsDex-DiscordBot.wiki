@@ -59,6 +59,8 @@ Let's go fill the values
 
 Now click `save`, you just added your first countryball!
 
+**When editing the balls from the admin panel, the owner of the bot must type `b.reloadballs` to apply the effects onto the bot!**
+
 You can preview its card by going in the list of balls, then clicking Actions > Generate card
 
 ![image](https://user-images.githubusercontent.com/23153234/227786301-faa6d741-dd8d-432c-b5d1-5952258612ba.png)
