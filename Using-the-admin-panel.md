@@ -59,7 +59,7 @@ Let's go fill the values
 
 Now click `save`, you just added your first countryball!
 
-**When editing the balls from the admin panel, the owner of the bot must type `b.reloadballs` to apply the effects onto the bot!**
+**When editing the balls from the admin panel, the owner of the bot must type `b.reloadcache` to apply the effects onto the bot!**
 
 You can preview its card by going in the list of balls, then clicking Actions > Generate card
 
@@ -71,7 +71,7 @@ You should be using the `/admin blacklist` command to add or remove blacklists.
 
 You can also use the admin panel to add, remove, and view blacklist. This is, as of writing this, the only way to view blacklist reasons.
 
-**When editing the blacklist from the admin panel, the owner of the bot must type `b.reloadblacklist` to apply the effects onto the bot!**
+**When editing the blacklist from the admin panel, the owner of the bot must type `b.reloadcache` to apply the effects onto the bot!**
 
 # Special events
 
@@ -86,7 +86,7 @@ There is a way to add ephemeral backgrounds to the cards. Think about spooky cou
 5. Choose the starting and ending dates of the event
 6. Define how rare it will be to get this special background. 0 means no one will get it, and 1 completely overrides the vanilla theme. 0.5 will be 50/50 between vanilla and your custom background.
 7. Add your custom background for each regime. If you're lazy, just use the same one for all fields.
-8. **Run `b.reloadspecial` to make the bot refresh its internal list!** This should be done each time you edit events.
+8. **Run `b.reloadcache` to make the bot refresh its internal list!** This should be done each time you edit events.
 
 ## How to trick the system for unique backgrounds
 
