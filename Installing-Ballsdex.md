@@ -237,7 +237,7 @@ Note: this only works for git installs. If you installed using a downloaded zip 
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 2. Run `git pull` and wait for the changes to be pulled.
-   - If you encounter an error, which may happen when you're editing the source files, run `git reset --hard HEAD` to reset all changes done, then run `git pull again`
+   - If you encounter an error, which may happen when you're editing the source files, run `git reset --hard HEAD` to reset all changes done, then run `git pull` again
    - Note, if you do run `git reset` - it will reset any changes you may have. Be cautious of this.
 
 
