@@ -54,8 +54,8 @@ A folder named `BallsDex-DiscordBot` should have appeared.
 
 1. Install [PostgreSQL](https://www.postgresql.org/download/) and turn the server on.
 2. Install [Redis server](https://redis.io/docs/getting-started/installation/) and turn it on.
-3. Install [poetry](https://python-poetry.org/)
-4. Install [Python 3.10](https://www.python.org/downloads/) at least
+3. Install [poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
+4. Install [Python 3.13](https://www.python.org/downloads/) at least
 5. Open a command prompt and navigate to the bot's folder
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
@@ -220,10 +220,9 @@ Now we should be ready for the next part.
 2. Run `poetry shell`
 3. Export the `BALLSDEXBOT_DB_URL` environment var so that it points to your PostgreSQL server (for instance `postgres://ballsdex:password@localhost:5432/ballsdex`)
 4. Export the `BALLSDEXBOT_REDIS_URL` environment var so that it points to your Redis server (for instance `redis://127.0.0.1`)
-5. Export the environment vars defined in the `.env` file. Do it manually or check [this post](https://stackoverflow.com/q/19331497).
-6. Start the bot with `python3 -m ballsdex`.
+5. Start the bot with `python3 -m ballsdex`.
    - You can look for additional starting options by running `python3 -m ballsdex -h`, there's a full CLI available!
-7. Start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
+6. Start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
 
 ### Shutdown or restart the bot
 
