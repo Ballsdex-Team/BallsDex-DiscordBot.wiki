@@ -4,6 +4,7 @@ You need to install [Docker](https://www.docker.com/products/docker-desktop/) an
 
 When installing git, be sure to choose the option that says "Git from the command line and also for 3rd-party software". Leave the other options to their default values.
 
+> [!IMPORTANT]
 > If you cannot install Docker, keep reading, you can run the bot without it but it's not recommended.
 
 # 2. Create a Discord bot account
@@ -14,7 +15,8 @@ For now, don't copy your token, but keep the page open.
 
 Once this is configured, you also **need to enable message content intent**. Go to the "Bot" tab of your application, scroll down to "Privileged intents" and tick "Message content".
 
-> *Tip: You can fill the description of your application, it will appear under the "About me" section.*
+> [!TIP]
+> You can fill the description of your application, it will appear under the "About me" section.
 
 # 3. Download the bot
 
@@ -83,11 +85,13 @@ We will need to run the bot at least once to make the bot create the configurati
 
 Open the `config.yml` file with the editor of your choice. Notepad and TextEdit are good enough native solutions.
 
-> **Note:** In YAML files, everything after a # is a comment. Those lines are here to document and help you understand the possible values.
+> [!TIP]
+> In YAML files, everything after a # is a comment. Those lines are here to document and help you understand the possible values.
 
 1. Go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `discord-token: `. Make sure that there is a space between `discord-token:` and your token, otherwise it will not work.
 
-   > **Warning: Do not share your token!** It is the password of your bot, and allows anyone full access to its account if shared. Be sure to keep it secure, and immediately reset if you think it leaked.
+   > [!CAUTION]
+   > **Do not share your token!** It is the password of your bot, and allows anyone full access to its account if shared. Be sure to keep it secure, and immediately reset if you think it leaked.
 
 2. The `about` section defines a few traits of the `/about` command. Feel free to change the `description` and the `discord-invite`.
 
@@ -103,6 +107,7 @@ Open the `config.yml` file with the editor of your choice. Notepad and TextEdit 
 
    3. `admin-role-ids` is for the role IDs which will get **partial** access to the `/admin` command. Their access will be limited to blacklist control and seeing shared servers.
 
+   > [!NOTE]
    > **General notice about IDs**
    >
    > To obtain an ID, [enable developer mode](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-) and right click a server or a role, then select "Copy ID".
