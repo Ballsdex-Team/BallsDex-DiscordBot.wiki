@@ -50,11 +50,25 @@ A folder named `BallsDex-DiscordBot` should have appeared.
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 2. Make sure the bot is running by entering the `docker ps` command. If there is an error such as "Cannot connect to the Docker daemon", start Docker.
-3. Run `docker compose build`. This will download a lot of components and may take some time, wait until it is done.
+3. Run `docker compose pull`. This will download a lot of components and may take some time, wait until it is done.
+4. Run `docker compose build`. This will also take some time, wait for the build to complete.
+5. Run `docker compose up bot` to generate the default configuration file. Skip this step if you already have a `config.yml` file. The following text should appear:
+
+   ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
+
+The process should exit afterwards. If it doesn't, hit `Ctrl+C`.
 
 ## Without Docker
 
+> [!WARNING]
+> Since Redis is not available on Windows and forces you to use either Docker or WSL, **Windows is temporarily unsupported outside of Docker**.
+> 
+> The Redis dependency will be dropped when the new admin panel releases soon. However, you still can install Linux easily on Windows using [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), it's just a one-command install made by Microsoft which I highly recommend!
+> 
+> Even once Redis is dropped, I still recommend using WSL for a better compatibility of the tools we're using.
+
 1. Install [PostgreSQL](https://www.postgresql.org/download/) and turn the server on.
+   - You must create a user and a database. You can use the command line tools or use a GUI like [pgAdmin](https://www.pgadmin.org/).
 2. Install [Redis server](https://redis.io/docs/getting-started/installation/) and turn it on.
 3. Install [poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
 4. Install [Python 3.13](https://www.python.org/downloads/) at least
@@ -62,31 +76,16 @@ A folder named `BallsDex-DiscordBot` should have appeared.
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 6. Run `poetry install`
+7. To generate the configuration file, run `poetry run python3 -m ballsdex --reset-settings`. The following text should appear, and the process will exit:
+
+   ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
 
 # 5. Configure the bot
 
-## Generate the configuration file
-
-We will need to run the bot at least once to make the bot create the configuration file template.
-
-1. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-2. Type `docker compose build`. This will take a while
-3. Type `docker compose up bot`. This may also take a while the first time.
-4. Wait for the bot to start until this appears
-   
-   ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
-
-5. Exit by hitting `Ctrl+C`
-6. Make sure the bot is fully shut down by typing `docker compose down`
-
-## Filling the values
-
-Open the `config.yml` file with the editor of your choice. Notepad and TextEdit are good enough native solutions.
+Open the new `config.yml` file with the editor of your choice. I recommend using [Visual Studio Code](https://code.visualstudio.com/) to get autocompletion and error highlighting.
 
 > [!TIP]
-> In YAML files, everything after a # is a comment. Those lines are here to document and help you understand the possible values.
+> In YAML files, everything after a `#` is a comment. Those lines are here to document and help you understand the possible values.
 
 1. Go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `discord-token: `. Make sure that there is a space between `discord-token:` and your token, otherwise it will not work.
 
@@ -125,7 +124,7 @@ Open the `config.yml` file with the editor of your choice. Notepad and TextEdit 
 >   - 1049119786988212296
 > ```
 
-*Unless you know about Prometheus and Grafana, you can leave the other stuff as they are.*
+There may be other configuration values added over time, look at the comment to understand what they do. If an option is unclear to you, you should leave it to its default value.
 
 <details>
 <summary>Here's the <code>config.yml</code> file from Ballsdex if you want to compare and troubleshoot eventual issues:</summary>
@@ -215,7 +214,7 @@ Now we should be ready for the next part.
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 2. Type `docker compose down` and wait for all services to go down.
-3. If you're restarting, simply type `docker compose up` again. **Do not use `docker compose restart` as it does not reload some elements.**
+3. If you're restarting, simply type `docker compose up --build`. **Do not use `docker compose restart` as it does not reload some elements.**
 
 ## Without Docker
 
@@ -223,15 +222,17 @@ Now we should be ready for the next part.
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 2. Run `poetry shell`
-3. Export the `BALLSDEXBOT_DB_URL` environment var so that it points to your PostgreSQL server (for instance `postgres://ballsdex:password@localhost:5432/ballsdex`)
+3. Export the `BALLSDEXBOT_DB_URL` environment var so that it points to your PostgreSQL server in this format: `postgres://user:password@localhost:5432/database`
+   - On PowerShell, run `$env.BALLSDEXBOT_DB_URL = 'postgres://user:password@localhost:5432/database'`
+   - On Linux/macOS/WSL, run `export BALLSDEXBOT_DB_URL='postgres://user:password@localhost:5432/database'`
 4. Export the `BALLSDEXBOT_REDIS_URL` environment var so that it points to your Redis server (for instance `redis://127.0.0.1`)
 5. Start the bot with `python3 -m ballsdex`.
    - You can look for additional starting options by running `python3 -m ballsdex -h`, there's a full CLI available!
-6. Start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
+6. In another terminal, repeat steps 1 to 4 and start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
 
 ### Shutdown or restart the bot
 
-Just hit `Ctrl+C`.
+Just hit `Ctrl+C` and run the last command again.
 
 # 7. Updating the bot
 
@@ -244,13 +245,14 @@ Note: this only works for git installs. If you installed using a downloaded zip 
    - If you encounter an error, which may happen when you're editing the source files, run `git reset --hard HEAD` to reset all changes done, then run `git pull` again
    - Note, if you do run `git reset` - it will reset any changes you may have. Be cautious of this.
 
-
 Next, build the bot and restart it following your case:
 
 ## With Docker
 
-1. Build the code with `docker compose build`
-2. Reboot with `docker compose down` then `docker compose up`
+1. Reboot with `docker compose down` then `docker compose up --build`
+
+> [!WARNING]
+> It is important that you use the `--build` option to properly download any new requirement.
 
 ## Without Docker
 
