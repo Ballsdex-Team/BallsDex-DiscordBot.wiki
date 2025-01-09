@@ -90,8 +90,8 @@ Open the `config.yml` file with the editor of your choice. Notepad and TextEdit 
 
 1. Go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `discord-token: `. Make sure that there is a space between `discord-token:` and your token, otherwise it will not work.
 
-   > [!CAUTION]
-   > **Do not share your token!** It is the password of your bot, and allows anyone full access to its account if shared. Be sure to keep it secure, and immediately reset if you think it leaked.
+> [!CAUTION]
+> **Do not share your token!** It is the password of your bot, and allows anyone full access to its account if shared. Be sure to keep it secure, and immediately reset if you think it leaked.
 
 2. The `about` section defines a few traits of the `/about` command. Feel free to change the `description` and the `discord-invite`.
 
@@ -107,23 +107,23 @@ Open the `config.yml` file with the editor of your choice. Notepad and TextEdit 
 
    3. `admin-role-ids` is for the role IDs which will get **partial** access to the `/admin` command. Their access will be limited to blacklist control and seeing shared servers.
 
-   > [!NOTE]
-   > **General notice about IDs**
-   >
-   > To obtain an ID, [enable developer mode](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-) and right click a server or a role, then select "Copy ID".
-   >
-   > If you have just one ID, put it like this (for instance guild IDs)
-   > ```yaml
-   > guild-ids:
-   >   - 1049118743101452329
-   > ```
-   >
-   > If you have multiple IDs, they should be placed like this (for instance role IDs here):
-   > ```yaml
-   > root-role-ids:
-   >   - 1049119446372986921
-   >   - 1049119786988212296
-   > ```
+> [!NOTE]
+> **General notice about IDs**
+>
+> To obtain an ID, [enable developer mode](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-) and right click a server or a role, then select "Copy ID".
+>
+> If you have just one ID, put it like this (for instance guild IDs)
+> ```yaml
+> guild-ids:
+>   - 1049118743101452329
+> ```
+>
+> If you have multiple IDs, they should be placed like this (for instance role IDs here):
+> ```yaml
+> root-role-ids:
+>   - 1049119446372986921
+>   - 1049119786988212296
+> ```
 
 *Unless you know about Prometheus and Grafana, you can leave the other stuff as they are.*
 
