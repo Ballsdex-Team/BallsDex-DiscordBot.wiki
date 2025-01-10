@@ -130,6 +130,7 @@ There may be other configuration values added over time, look at the comment to 
 <summary>Here's the <code>config.yml</code> file from Ballsdex if you want to compare and troubleshoot eventual issues:</summary>
 
 ```yml
+# yaml-language-server: $schema=json-config-ref.json
 
 # paste the bot token after regenerating it here
 discord-token: INSERT_TOKEN_HERE
@@ -154,11 +155,9 @@ about:
   terms-of-service: https://gist.github.com/laggron42/52ae099c55c6ee1320a260b0a3ecac4e
   privacy-policy: https://gist.github.com/laggron42/1eaa122013120cdfcc6d27f9485fe0bf
 
-# WORK IN PROGRESS, DOES NOT FULLY WORK
 # override the name "countryballs" in the bot
 collectible-name: countryball
 
-# WORK IN PROGRESS, DOES NOT FULLY WORK
 # override the name "BallsDex" in the bot
 bot-name: BallsDex
 
@@ -182,17 +181,36 @@ admin-command:
   root-role-ids:
     - 1049119446372986921
     - 1049119786988212296
+    - 1095015474846248970
 
   # list of role IDs having partial access to /admin
   admin-role-ids:
     - 1073775485840003102
     - 1073776116898218036
 
+packages:
+  - ballsdex.packages.admin
+  - ballsdex.packages.balls
+  - ballsdex.packages.config
+  - ballsdex.packages.countryballs
+  - ballsdex.packages.info
+  - ballsdex.packages.players
+  - ballsdex.packages.trade
+
 # prometheus metrics collection, leave disabled if you don't know what this is
 prometheus:
   enabled: true
   host: "0.0.0.0"
   port: 15260
+
+
+# manage bot ownership
+owners:
+  # if enabled and the application is under a team, all team members will be considered as owners
+  team-members-are-owners: true
+
+  # a list of IDs that must be considered owners in addition to the application/team owner
+  co-owners:
 ```
 </details>
 
