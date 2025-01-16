@@ -29,6 +29,12 @@ Once you got this, you should also use [Cloudflare](https://www.cloudflare.com/)
 > It is very important that you follow these requirements, **they have security implications**.\
 > Failing to follow these will result in being exposed to a lot of risks and vulnerabilities if you don't exactly know what you're doing and how it works.
 
+## Routing your domain name
+
+On Cloudflare, create a new configuration for your domain `example.com`. It will ask you to replace nameservers with its own on Namecheap's side. Do this and wait for the changes to take effect (can take a while).
+
+Once Cloudflare is ready, go to the DNS page, create an `A` record and redirect it to your server's IP. If you don't know your server's IP, you can run `curl http://ipinfo.io/ip`. Be sure to tick "Proxy" on.
+
 ## Program requirements
 
 We are going to use the `nginx` program to handle the routing part, as well as `certbot` for getting HTTPS working. On Debian/Ubuntu, run this:
@@ -91,12 +97,6 @@ sudo certbot --nginx -d example.com
 
 Certbot will ask if you want to redirect HTTP to HTTPS, which I recommend to enable (2).
 
-# 5. Routing your domain name
-
-On Cloudflare, create a new configuration for your domain `example.com`. It will ask you to replace nameservers with its own on Namecheap's side. Do this and wait for the changes to take effect (can take a while).
-
-Once Cloudflare is ready, go to the DNS page, create an `A` record and redirect it to your server's IP. If you don't know your server's IP, you can run `curl http://ipinfo.io/ip`. Be sure to tick "Proxy" on.
-
-# 6. Configuring the Ballsdex admin panel
+# 5. Configuring the Ballsdex admin panel
 
 We're slowly getting there! Now we just need to configure the last few bits on Ballsdex's side.
