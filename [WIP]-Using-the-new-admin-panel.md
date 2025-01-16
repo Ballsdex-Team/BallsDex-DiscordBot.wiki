@@ -117,6 +117,12 @@ Once you have filled everything needed, click the "Save and continue editing" bu
 > [!TIP]
 > It is always a good idea to test spawn your ball with `/admin balls spawn` and ensure it works as intended.
 
+> [!TIP]
+> You can edit rarities and enable balls in bulk from the list of balls. There is a save button at the end.
+
+> [!WARNING]
+> Deleting a ball will delete all ball instances associated. This may be an extremely slow operation, and it is not reversible!
+
 ## Creating your first special
 
 A "special" is a way to override the attributes of a ball instance to make it special. When a ball is caught, it may gain an active special based on its rarity. By default, you will have one special named "Shiny" with a chance of 1/2048 to happen. If you do not want shinies on your bot, it is safe to delete it from this panel.
@@ -140,3 +146,10 @@ Specials can have a start and end date to indicate that it will be limited in ti
 - `Tradeable`: Similar to the Ball setting, unticking this renders all balls with this special untradeable.
 - `Hidden`: If ticked, this special won't appear in user-facing commands (such as slash command autocompletion)
 
+Don't forget to run `b.reloadcache` to refresh your modifications!
+
+----
+
+Creating balls and specials are the most important aspect of the admin panel, once you understood this you should be good to go.
+
+There are many more tools this admin panel offers, but you should be able to understand by yourself how they work by exploring!
