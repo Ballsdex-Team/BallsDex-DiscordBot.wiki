@@ -72,7 +72,7 @@ Click the "Add" button next to "Balls", or click the "Add ball" button on the to
 
      ![image](https://user-images.githubusercontent.com/23153234/227786108-00660e8e-8aea-4a0a-a8b9-ec8fd0cde41b.png)
 
-  5. You will have send something of the form `<:dracthyr_cool:1055158711460573325>`. Copy only the number part, and paste it in this field.
+  5. You will have sent something of the form `<:dracthyr_cool:1055158711460573325>`. Copy only the number part, and paste it in this field.
 
 > [!WARNING]
 > Do not attempt to use application emojis from the developer portal, they are not supported yet.
