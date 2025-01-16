@@ -53,52 +53,90 @@ The "Ballsdex models" section is what you are looking for, it has all the models
 
 Click the "Add" button next to "Balls", or click the "Add ball" button on the top left if you have opened the balls tab. You will be presented with a form to fill. If the label on the left side is bold, it means a value is required, otherwise it's optional.
 
-- `Country` is the name of your collectible
-- `Health` and `Attack` are base stats. They will be applied a +/-20% bonus when caught (customizable in `config.yml`)
-- `Rarity` defines how rare the ball will be when spawning. Setting a rarity of 0 will make the ball unspawnable (but it will still appear in completion and user commands!)
-- `Emoji ID` is where you set the ID of your ball, displayed in a lot of places. Here's how to fill this value:
+### Base fields
+
+- `Country`: The name of your collectible
+- `Health` and `Attack`: Base stats, they will be applied a +/-20% bonus when caught (customizable in `config.yml`)
+- `Rarity`: Defines how rare the ball will be when spawning. Setting a rarity of 0 will make the ball unspawnable (but it will still appear in completion and user commands!)
+- `Emoji ID`: The ID of your ball emoji, displayed in a lot of contexts. Here's how to fill this value:
   1. Create an emoji in a server **that you share with your bot**, if the bot isn't in the server it won't work
-  2. Write the emoji in your chat bar, for example `:djibouti:`, but do not send the message yet
-  3. Prepend an antislash `\` to your emoji: `\:djibouti:`
+  2. Write the emoji in your chat bar, for example `:dracthyr_cool:`, but do not send the message yet
+
+     ![image](https://user-images.githubusercontent.com/23153234/227786023-14f31ea4-6df4-461d-9700-9b5f91131ad2.png)
+
+  3. Prepend an antislash `\` to your emoji: `\:dracthyr_cool:`
+
+     ![image](https://user-images.githubusercontent.com/23153234/229498857-3f31c505-d0cf-4fc9-92d5-7f1f670ae00d.png)
+
   4. Now send the message
-  5. You will have send something of the form `<:djibouti:123456789123456789>`. Copy only the number part, and paste it in this field.
+
+     ![image](https://user-images.githubusercontent.com/23153234/227786108-00660e8e-8aea-4a0a-a8b9-ec8fd0cde41b.png)
+
+  5. You will have send something of the form `<:dracthyr_cool:1055158711460573325>`. Copy only the number part, and paste it in this field.
 
 > [!WARNING]
 > Do not attempt to use application emojis from the developer portal, they are not supported yet.
 
-- `Economy` is for setting the icon at the top right of your card. You can leave this blank.
-- `Regime` sets the background of your card, this is required.
+- `Economy`: The icon at the top right of your card. You can leave this blank.
+- `Regime`: Sets the background of your card, this is required.
+
+### Assets
 
 Then you have a section for assets. You must upload two files:
 
-- The **wild card** is the file that will be sent in the chat when the ball spawns. It's usually a file, but you can upload a video, a GIF, an mp3... anything that embeds in Discord.
-- The **collection card** is the image used when generating the card.
-- `Credits` is where you credit the artists of both uploaded assets.
+- `Wild card`: The file that will be sent in the chat when the ball spawns. It's usually a file, but you can upload a video, a GIF, an mp3... anything that embeds in Discord.
+- `Collection card`: The image used when generating the card. The size of the image should be 1359x731, or a ratio of approximatively 18:10 (it is automatically resized and centered).
+- `Credits`: This is where you credit the artists of both uploaded assets.
 
 > [!CAUTION]
-> **You must have the permission to use the images you are uploading!!**
+> ⚠️ **You must have the permission to use the images you are uploading!!** ⚠️
 >
 > Not everything you find on Google is free to use, unless it is clearly labelled as **Creative commons** (there is a filter in Google images for that).
 > Unless you are the artist, you must have explicit permission from the artist to use their assets in your bot. This may come at the cost of a license.
+>
 > **Violating licenses exposes you to a DMCA complaint, which can lead to both your bot and your own account getting banned from Discord.**
 >
 > All art used by Ballsdex is licensed to the Ballsdex Team and cannot be reused by other bots without permission from their artists. However, the MIT-licensed files included in the bot repository (such as the default backgrounds) are free to use.
 
-<!--
-Some of the new features:
+### Ability
 
-- Preview of the card while editing a countryball
-- Form validation (no more error 500 when you type something wrong)
-- Better display and forms
-- Bulk edition of countryballs
-- Edition history of items
-- Easy browsing of trade history
-- Permissions
-  - You can create permissions to view, edit, create or delete items
-  - Permissions are given on an individual basis or with groups
-  - Two groups "Staff" and "Admin" are created by default, and assigned to users with permissions to use the `/admin` command
-- Discord OAuth2
-  - No need to create accounts and remember a password, you login with Discord
-  - The owner of the bot, or team members if you have a Discord developer team, and co-owners defined in `config.yml` get full access
-  - Users with staff roles (defined in `root-role-ids` and `admin-role-ids` in `config.yml`) also get access with appropriate permissions
--->
+Finally, you have two fields, `Capacity name` and `Capacity description`, which actually refer to the ability name and description. *My english wasn't as good back then, and it's hard to change it now.*
+
+### Advanced
+
+If you unroll this section, you will find a few settings you probably don't need at first.
+
+- `Enabled`: If unticked, the ball will not spawn (regardless of rarity), appear in `/balls completion` or appear in user-facing commands. You can still spawn it or give it manually using `/admin` commands or this panel.
+- `Tradeable`: If unticked, any instance of this ball won't be tradeable at all.
+- `Short Name`: When the name is so long that it overflows in the card, you can use this field to choose a shorter name that will be only used in card generation. This is limited to 12 characters.
+- `Catch names`: A list of additional names, lowercased and separated by semicolons, that can be used to catch this countryball when spawned. The main name remains usable for catching. It is important to not leave any space between the semicolons or this will break.
+- `Translations`: This has the exact same effect as `Catch names`. The reason this exists is to automatically update translations without breaking additional catch names (like abbreviations).
+- `Capacity logic`: A JSON field of extra data, currently unused. This is planned to be used for the battle system.
+
+----
+
+Once you have filled everything needed, click the "Save and continue editing" button, this will show you a preview of what the card looks like in the sidebar! Once you're satisfied with the result, go to Discord and send `b.reloadcache` to your bot, and your ball should start spawning.
+
+> [!TIP]
+> It is always a good idea to test spawn your ball with `/admin balls spawn` and ensure it works as intended.
+
+## Creating your first special
+
+A "special" is a way to override the attributes of a ball instance to make it special. When a ball is caught, it may gain an active special based on its rarity. By default, you will have one special named "Shiny" with a chance of 1/2048 to happen. If you do not want shinies on your bot, it is safe to delete it from this panel.
+
+Specials can have a start and end date to indicate that it will be limited in time, but you can also omit those to have a special active permanently.
+
+> [!WARNING]
+> If you want to end a special from being active, **do not delete it** as all ball instances will lose the special attribute. Instead, configure the end date or set its rarity to 0.
+
+Here are the fields for a special:
+
+- `Name`: The name of this special
+- `Catch phrase`: A sentence that will appear when a caught ball gets this special, for example "It's a shiny countryball"
+- `Rarity`: Defines the odds of getting that special. 0 = disabled, 1 = 100% of the caught balls will get this special and override the common backgrounds, 0.3 = 30% of caught balls will get this special.
+- `Emoji`: The emoji to place next to the ball instance to identify it. This must be a single unicode emoji, Discord emojis cannot be used for technical reasons.
+- `Background`: The new background to apply, this must be **precisely** 1428x2000 pixels. If the dimensions are off, the card generation will break.
+- `Start date` and `End date`: Optional date range to keep this event active. Both values are optional. Not setting a start date will make an event active immediately upon reload.
+
+- `Tradeable`: Similar to the Ball setting, unticking this renders all balls with this special untradeable.
+- `Hidden`: If ticked, this special won't appear in user-facing commands (such as slash command autocompletion)
