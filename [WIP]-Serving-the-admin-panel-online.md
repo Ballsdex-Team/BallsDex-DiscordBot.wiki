@@ -19,7 +19,7 @@ The reason Linux is a requirement in this tutorial is simply because I don't kno
 
 ### Your own domain name
 
-You must have a domain name to hide your IP. This is pretty cheap honestly, I recommend you to go to use [Namecheap](https://www.namecheap.com/) for easy and cheap domain names.
+You must have a domain name to hide your IP. This is pretty cheap honestly, I recommend you to use [Namecheap](https://www.namecheap.com/) for cheap domain names, it's what I use myself.
 
 Once you got this, you should also use [Cloudflare](https://www.cloudflare.com/) as a DNS and proxy provider, it's free, faster than the default DNS, and comes with many good features. Your server's IP will be hidden thanks to that.
 
