@@ -1,3 +1,9 @@
+> [!WARNING]
+> This wiki page is for the old admin panel that was ditched in version 2.23.0.\
+> Please check out the new wiki [here](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Using-the-new-admin-panel).
+>
+> The page will be preserved for those running old bots, but you will not be getting any support.
+
 # Accessing the admin panel
 
 Once you have installed and turned on your bot, a website should be running locally. Go to http://localhost:8000 to see it live! This is what you should see:
