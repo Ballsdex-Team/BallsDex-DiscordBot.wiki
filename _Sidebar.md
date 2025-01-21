@@ -4,7 +4,7 @@
 
 # Admin panel
 
-### [Getting started with the admin panel](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Using-the-admin-panel)
+### [Getting started with the admin panel](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Using-the-new-admin-panel)
 
 ### [Rarity mechanism](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Rarity-mechanism)
 
