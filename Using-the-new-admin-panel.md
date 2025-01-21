@@ -1,9 +1,3 @@
-> [!CAUTION]
-> **The new admin panel is not released yet!** It is currently in active development, unstable and **super unsecure**.
->
-> This page exists so that the shift to this new panel can be prepared. If you are curious to try this new panel, you can look at [this pull request](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/pull/502) and rebase your install on this. This operation is meant for power users, no support will be given on how to run development version of the bot (unless you intend to contribute).
-> Do not run this in production, it is unstable and subject to multiple breaking changes that will break installations.
-
 Ballsdex now uses Django to power its admin panel. It is a much more powerful, stable and efficient system than the old fastapi admin panel.
 
 # Configuring the panel
