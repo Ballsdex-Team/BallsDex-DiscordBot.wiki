@@ -31,6 +31,15 @@ You should now be good to go. Run `docker compose up -d admin-panel` to start th
 > [!IMPORTANT]
 > If the application is owned by a team, set `team-members-are-owners` to true in the config file, otherwise you won't get access.
 
+### Using local accounts
+
+If you do not wish to use Discord OAuth2, you can create manual accounts with a login and a password instead.
+
+If you are using docker, first make sure the `admin-panel` service is running with `docker compose up -d admin-panel`, then run `docker compose exec admin-panel python3 manage.py createsuperuser` and follow the prompts.\
+If you are not using docker, run `cd admin_panel && poetry run python3 manage.py createsuperuser` and follow the prompts.
+
+Then you can login using the chosen credentials. Additional accounts can be created from the admin panel.
+
 # Using the panel
 
 Once you are logged in, you will see the panel's home page, with multiple options appearing on the sidebar.
