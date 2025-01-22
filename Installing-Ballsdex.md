@@ -60,21 +60,15 @@ The process should exit afterwards. If it doesn't, hit `Ctrl+C`.
 
 ## Without Docker
 
-> [!WARNING]
-> Redis is not available on Windows, your only option is to use Docker or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
-> 
-> You could make Redis work on WSL and expose its ports to Windows, but if you reach that point, you might as well install the bot on WSL exclusively. It's a Linux system embedded inside Windows, made by Microsoft and installed in just one command, I highly recommend going this way when installing on Windows.
-
 1. Install [PostgreSQL](https://www.postgresql.org/download/) and turn the server on.
    - You must create a user and a database. You can use the command line tools or use a GUI like [pgAdmin](https://www.pgadmin.org/).
-2. Install [Redis server](https://redis.io/docs/getting-started/installation/) and turn it on.
+2. Install [Python 3.13](https://www.python.org/downloads/) at least
 3. Install [poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
-4. Install [Python 3.13](https://www.python.org/downloads/) at least
-5. Open a command prompt and navigate to the bot's folder
+4. Open a command prompt and navigate to the bot's folder
    - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-6. Run `poetry install`
-7. To generate the configuration file, run `poetry run python3 -m ballsdex --reset-settings`. The following text should appear, and the process will exit:
+5. Run `poetry install`
+6. To generate the configuration file, run `poetry run python3 -m ballsdex --reset-settings`. The following text should appear, and the process will exit:
 
    ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
 
