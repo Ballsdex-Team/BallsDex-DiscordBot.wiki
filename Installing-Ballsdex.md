@@ -239,12 +239,11 @@ Now we should be ready for the next part.
    - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
 2. Run `poetry shell`
 3. Export the `BALLSDEXBOT_DB_URL` environment var so that it points to your PostgreSQL server in this format: `postgres://user:password@localhost:5432/database`
-   - On PowerShell, run `$env.BALLSDEXBOT_DB_URL = 'postgres://user:password@localhost:5432/database'`
+   - On PowerShell, run `$Env.BALLSDEXBOT_DB_URL = 'postgres://user:password@localhost:5432/database'`
    - On Linux/macOS/WSL, run `export BALLSDEXBOT_DB_URL='postgres://user:password@localhost:5432/database'`
-4. Export the `BALLSDEXBOT_REDIS_URL` environment var so that it points to your Redis server (for instance `redis://127.0.0.1`)
-5. Start the bot with `python3 -m ballsdex`.
+4. Start the bot with `python3 -m ballsdex`.
    - You can look for additional starting options by running `python3 -m ballsdex -h`, there's a full CLI available!
-6. In another terminal, repeat steps 1 to 4 and start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
+5. In another terminal, repeat steps 1 to 3 and start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
 
 ### Shutdown or restart the bot
 
