@@ -1,7 +1,5 @@
-> [!CAUTION]
-> **The new admin panel is not released yet!** It is currently in active development, unstable and **super unsecure**.
->
-> This page exists so that the shift to this new panel can be prepared. If you are curious to try this new panel, you can look at [this pull request](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/pull/502) and rebase your install on this. This operation is meant for power users, no support will be given on how to run development version of the bot (unless you intend to contribute).
+> [!WARNING]
+> This guide is still a work in progress, it hasn't been tested yet to be recommended. Please report issues to the Discord server if you decide to follow this guide anyway.
 
 If you want to leverage your experience and be able to access your admin panel from anywhere and share it with your staff, you can host it on a server and expose it to the internet! It's not an easy process but I will try to guide you there.
 
