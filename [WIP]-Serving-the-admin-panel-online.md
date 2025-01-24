@@ -135,7 +135,7 @@ You will find in `docker-compose.yml` there is already a commented environment v
 
 ----
 
-At this point, restart your admin panel and you should now be able to access it at your domain name, in https, from everywhere!
+At this point, restart your admin panel and you should now be able to access it at your domain name, in https, from anywhere!
 
 # Next steps
 
