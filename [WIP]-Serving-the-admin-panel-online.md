@@ -136,3 +136,84 @@ You will find in `docker-compose.yml` there is already a commented environment v
 ----
 
 At this point, restart your admin panel and you should now be able to access it at your domain name, in https, from everywhere!
+
+# Next steps
+
+Now that your admin panel is online, there are some additional settings that may interest you.
+
+## Discord OAuth2
+
+If you followed the first guide, you may have configured Discord OAuth2 to login with Discord and not create accounts. **This now applies to your staff too!** Here's how the Discord pipeline works:
+
+- Does the user have Two-factor authentication enabled?
+  - If not, login is immediately denied.
+- Is the user ID in the `co-owners` section of `config.yml`?
+  - If yes, the user is granted the **superuser** status.
+- Is the user ID the owner of the Discord application?
+  - If yes, the user is granted the **superuser** status.
+- Is `team-members-are-owners` set to `true` in `config.yml`, and is the user ID part of the Discord developer team that owns the application (regardless of its role)?
+  - If yes, the user is granted the **superuser** status.
+- Does the user possess one of the roles defined in `root-role-ids` in `config.yml`?
+  - If yes, the user is granted the **staff** status and is assigned the **Admin group** (detailed below).
+- Does the user possess one of the roles defined in `admin-role-ids` in `config.yml`?
+  - If yes, the user is granted the **staff** status and is assigned the **Staff group** (detailed below).
+
+If you have configured a Discord webhook, you will be notified for each new user that registers successfully on your admin panel. It is highly recommended to have this setup!
+
+> [!CAUTION]
+> Here's the very important part, **staff status is not automatically unassigned if you demote a user in Discord!!**
+>
+> When demoting someone (admin/root role removed, removed from the Developer team or the `co-owners` list), you must also go to the admin panel, "Users", edit the user (if they registered on the panel) and untick the "Is Active" box.\
+> You do not need to untick "Is staff", "Is superuser" or remove permissions groups. Unticking "Is Active" completely disables logging in and invalidates all sessions. If you want to re-enable the user, simply tick this box back.
+>
+> It is important that you do not delete the user, or you will be losing all audit logs!
+
+### Disabling Discord OAuth2
+
+If you prefer creating admin accounts yourself and not automatically give access to all your staff, you can disable the "Login with Discord" button by adding the following lines to your `production.py` file:
+
+```py
+AUTHENTICATION_BACKENDS = [
+    # "social_core.backends.discord.DiscordOAuth2",
+    "django.contrib.auth.backends.ModelBackend",
+]
+```
+
+Simply uncomment the line if you want to re-enable this.
+
+## Creating new accounts
+
+Whether you have Discord OAuth2 or not, you can always choose to create manual admin accounts with a login and a password.
+
+For that, open the admin panel and click the "+ Add" button next to "Users". Choose a login and a password. Once created, you can then edit the user's permissions.\
+It is recommended that you ask users to reset their password as soon as they login for the first time. They can do so by clicking the button on the top right of the admin panel.
+
+> [!IMPORTANT]
+> If you need to delete a user, **do not actually delete it as you will be losing all audit logs!** Instead, untick the "Is active" checkbox, that will prevent them from logging in and invalidate all existing sessions.\
+> To re-enable access, simply tick that box again. The previous permissions will apply.
+
+### Creating a superuser account from the command line
+
+If you need to create a new superuser account without accessing the admin panel (for instance, the first admin account), you can use the following command and follow the prompts.
+
+- With docker: `docker compose exec admin-panel python3 manage.py createsuperuser`
+- Without docker: `cd admin_panel && poetry run python3 manage.py createsuperuser`
+
+### Disabling password authentication
+
+If you want to exclusively rely on Discord OAuth2 for authentication, you can disable password-based accounts by adding the following lines to your `production.py` file:
+
+```py
+AUTHENTICATION_BACKENDS = [
+    "social_core.backends.discord.DiscordOAuth2",
+    # "django.contrib.auth.backends.ModelBackend",
+]
+```
+
+Simply uncomment the line if you want to re-enable this.
+
+## Handling permissions
+
+Django has an extensive permission system described [here](https://docs.djangoproject.com/en/5.1/topics/auth/default/#permissions-and-authorization).
+
+Put simply, each model (Ball, BallInstance, Regime, Player, ...) has 4 permissions by default: view, change, add, delete. Users with the "superuser" status bypasses all permissions and has access to everything.
