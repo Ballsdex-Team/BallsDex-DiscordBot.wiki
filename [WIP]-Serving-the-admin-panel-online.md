@@ -37,11 +37,13 @@ Once Cloudflare is ready, go to the DNS page, create an `A` record and redirect 
 
 ## Program requirements
 
-We are going to use the `nginx` program to handle the routing part, as well as `certbot` for getting HTTPS working. On Debian/Ubuntu, run this:
+We are going to use the `nginx` program to handle the routing part, as well as `certbot` for getting HTTPS working. We will also need `pwgen` to generate our secret key. On Debian/Ubuntu, run this:
 ```bash
 sudo apt update
-sudo apt install nginx certbot python3-certbot-nginx
+sudo apt install nginx certbot python3-certbot-nginx pwgen
 ```
+
+If you are using a different distribution, look up your package manager to see how to install those dependencies.
 
 # 2. Setting up a firewall
 
@@ -81,11 +83,13 @@ server {
         }
 
         # django doesn't serve static files with DEBUG=False
-        location /static/ {
+        location ~ ^/(static|media)/ {
                 root /home/user/Ballsdex-DiscordBot/admin_panel;  # change the path here
         }
 }
 ```
+
+Exit and save with Ctrl+X, `yes` and enter. Then run `sudo nginx -s reload` to instruct nginx to load the new configuration.
 
 # 4. Obtaining the HTTPS certificates
 
@@ -100,3 +104,35 @@ Certbot will ask if you want to redirect HTTP to HTTPS, which I recommend to ena
 # 5. Configuring the Ballsdex admin panel
 
 We're slowly getting there! Now we just need to configure the last few bits on Ballsdex's side.
+
+## Configure the production settings
+
+In production, we need different settings for Django. An example `production.py` file is provided, which we will copy and fill. Open a shell and type the following commands:
+
+1. `cd admin_panel/admin_panel/settings`
+2. `cp production.example.py production.py`
+3. Generate a random string of characters with `pwgen -n 64 1` and copy that
+4. `nano production.py` (or your preferred editor)
+5. Find the line that says `SECRET_KEY = None` and replace it with `SECRET_KEY = "paste your random string here"`
+6. Look down for the `ALLOWED_HOSTS` section and replace `localhost` by your domain
+7. Exit and save with Ctrl+x, `yes` and enter.
+
+This `production.py` file should remain secret and never be pushed. It will be ignored by git.
+
+> [!WARNING]
+> Keep your `SECRET_KEY` secret. Running Django with a known `SECRET_KEY` defeats many of Django’s security protections, and can lead to privilege escalation and remote code execution vulnerabilities.\
+> https://docs.djangoproject.com/en/5.1/ref/settings/#secret-key
+
+> [!TIP]
+> Feel free to edit the `production.py` file to extend the configuration and add more settings, such as extensions or custom admin themes.\
+> Future updates will change settings in `base.py` and automatically apply to your configuration.
+
+## Telling Django about your settings
+
+To make use of that `production.py` file, you need to tell Django via the `DJANGO_SETTINGS_MODULE` environment variable.
+
+You will find in `docker-compose.yml` there is already a commented environment variable, simply uncomment that line. If you're not using docker compose, simply run `export DJANGO_SETTINGS_MODULE=admin_panel.settings.production` before running the server.
+
+----
+
+At this point, restart your admin panel and you should now be able to access it at your domain name, in https, from everywhere!
