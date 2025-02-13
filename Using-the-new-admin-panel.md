@@ -10,7 +10,11 @@ The panel will then be accessible at http://localhost:8000
 
 # Configuring the panel
 
-Before using this panel, you must configure Discord OAuth2.
+Before using this panel, you must configure a way to login. You can either enable the "Login with Discord" button, or use accounts with a password (or both).
+
+## Using Discord OAuth2 (login with Discord)
+
+This will only let the bot owner access the admin panel when logged in, no need to remember any password.
 
 1. Go to the [Discord developer portal](https://discord.com/developers) and click on your application
 2. Click the "OAuth" tab
@@ -33,7 +37,7 @@ You should now be good to go. Run `docker compose up -d admin-panel` to start th
 > [!IMPORTANT]
 > If the application is owned by a team, set `team-members-are-owners` to true in the config file, otherwise you won't get access.
 
-### Using local accounts
+## Using local accounts
 
 If you do not wish to use Discord OAuth2, you can create manual accounts with a login and a password instead.
 
