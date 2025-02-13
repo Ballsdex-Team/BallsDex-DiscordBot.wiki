@@ -32,7 +32,7 @@ In addition, you can also create a webhook for notifications from the admin pane
 2. Open the settings, then the integrations menu, then create a Webhook
 3. Copy the URL, and paste it next to `webhook-url: ` in the config file
 
-You should now be good to go. Run `docker compose up -d admin-panel` to start the admin panel, and open http://localhost:8000/ in your browser. Click the "Login with Discord" button and follow the steps. If you are the bot owner, then you will have the superuser status automatically assigned.
+You should now be good to go. Run `docker compose up -d admin-panel` to start the admin panel (if it was already running, restart it), and open http://localhost:8000/ in your browser. Click the "Login with Discord" button and follow the steps. If you are the bot owner, then you will have the superuser status automatically assigned.
 
 > [!IMPORTANT]
 > If the application is owned by a team, set `team-members-are-owners` to true in the config file, otherwise you won't get access.
