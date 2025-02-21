@@ -65,8 +65,8 @@ To run Ballsdex, we need Docker and git.
    ```
    You should see a welcome message from Docker if everything installed successfully!
 
-> [!TIP]
-> If you are running macOS, I recommend installing [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) instead.
+> [!NOTE]
+> If you are running macOS, you can use [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) instead.
 
 ## 2. Create a Discord bot account
 
@@ -113,7 +113,7 @@ The process should exit afterwards. If it doesn't, hit `Ctrl+C`.
 
 Open the new `config.yml` file with the editor of your choice. I recommend using [Visual Studio Code](https://code.visualstudio.com/) to get autocompletion and error highlighting. Once installed, you can run `code config.yml` to open VScode from your terminal (even in WSL).
 
-> [!TIP]
+> [!NOTE]
 > In YAML files, everything after a `#` is a comment. Those lines are here to document and help you understand the possible values.
 
 1. Go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `discord-token: `. Make sure that there is a space between `discord-token:` and your token, otherwise it will not work.
