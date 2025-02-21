@@ -8,7 +8,7 @@ Windows can easily run Linux distributions thanks to [WSL](https://learn.microso
 
 To install Ubuntu, press Win+X and click "PowerShell (administrator)" then run the following command:
 
-```
+```ps
 wsl --install
 ```
 
@@ -55,13 +55,13 @@ To run Ballsdex, we need Docker and git.
    Press `q` to exit this screen.
 
 3. Give your user the docker group. This will avoid having to use `sudo` every time you use Docker.
-   ```
+   ```bash
    sudo usermod -aG docker ${USER}
    su - ${USER}
    ```
 
 4. Verify Docker is working by running a test
-   ```
+   ```bash
    docker run hello-world
    ```
    You should see a welcome message from Docker if everything installed successfully!
@@ -83,12 +83,12 @@ Once this is configured, you also **need to enable message content intent**. Go 
 ## 3. Download the bot
 
 Type the following command to download the latest version of the bot:
-```
+```bash
 git clone https://github.com/laggron42/BallsDex-DiscordBot.git
 ```
 
 Then you can use the command `cd` to change directory and open the folder you just downloaded:
-```
+```bash
 cd BallsDex-DiscordBot
 ```
 
