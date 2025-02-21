@@ -74,22 +74,7 @@ Click the "Add" button next to "Balls", or click the "Add ball" button on the to
 - `Country`: The name of your collectible
 - `Health` and `Attack`: Base stats, they will be applied a +/-20% bonus when caught (customizable in `config.yml`)
 - `Rarity`: Defines how rare the ball will be when spawning. Setting a rarity of 0 will make the ball unspawnable (but it will still appear in completion and user commands!). Check [this page](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Rarity-mechanism) to understand how rarity works.
-- `Emoji ID`: The ID of your ball emoji, displayed in a lot of contexts. Here's how to fill this value:
-  1. Create an emoji in a server **that you share with your bot**, if the bot isn't in the server it won't work
-  2. Write the emoji in your chat bar, for example `:dracthyr_cool:`, but do not send the message yet\
-     ![image](https://user-images.githubusercontent.com/23153234/227786023-14f31ea4-6df4-461d-9700-9b5f91131ad2.png)
-
-  3. Prepend an antislash `\` to your emoji: `\:dracthyr_cool:`\
-     ![image](https://user-images.githubusercontent.com/23153234/229498857-3f31c505-d0cf-4fc9-92d5-7f1f670ae00d.png)
-
-  4. Now send the message\
-     ![image](https://user-images.githubusercontent.com/23153234/227786108-00660e8e-8aea-4a0a-a8b9-ec8fd0cde41b.png)
-
-  5. You will have sent something of the form `<:dracthyr_cool:1055158711460573325>`. Copy only the number part, and paste it in this field.
-
-> [!WARNING]
-> Do not attempt to use application emojis from the developer portal, they are not supported yet.
-
+- `Emoji ID`: The ID of your ball's emoji. You can upload application emojis from the [Discord developer portal](https://discord.com/developers/applications), click your bot and go to the "Emojis" tab. Emojis from servers shared by the bot are also supported.
 - `Economy`: The icon at the top right of your card. You can leave this blank.
 - `Regime`: Sets the background of your card, this is required.
 
