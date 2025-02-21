@@ -169,3 +169,7 @@ Don't forget to run `b.reloadcache` to refresh your modifications!
 Creating balls and specials are the most important aspect of the admin panel, once you understood this you should be good to go.
 
 There are many more tools this admin panel offers, but you should be able to understand by yourself how they work by exploring!
+
+> [!IMPORTANT]
+> If you want to expose your admin panel online, please follow [this tutorial](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Serving-the-admin-panel-online)!\
+> It's important that you do not expose the website yourself, the default configuration is insecure.
