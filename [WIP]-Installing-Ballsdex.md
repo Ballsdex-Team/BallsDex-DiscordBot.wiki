@@ -23,7 +23,8 @@ To run Ballsdex, we need Docker and git.
 > If you suspect a command failed and errored, **do not keep going** and fix the errors first.
 
 1. Type the following commands in your Linux terminal **one by one** to proceed.\
-   You will be asked to type the password you have chosen earlier to continue. What your type will be hidden but don't worry, keep typing and press enter, it will work.
+   You will be asked to type the password you have chosen earlier to continue. What your type will be hidden but don't worry, keep typing and press enter, it will work.\
+   *If your terminal doesn't let you paste text with Ctrl+V, try right clicking instead.*
 
    ```bash
    sudo apt update
