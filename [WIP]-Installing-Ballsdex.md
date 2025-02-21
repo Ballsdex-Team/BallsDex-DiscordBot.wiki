@@ -98,7 +98,8 @@ From this point, every time you need to type commands for Ballsdex, **you must a
 > - Windows (WSL): `explorer.exe .`
 > - macOS: `open .`
 > - Linux: `xdg-open .`
-> It will be useful later when we'll need to edit files.
+>
+> It will be useful later when we'll need to edit files. **Do not forget the trailing dot of each command**, otherwise it won't open the correct directory.
 
 ## 4. Installing the bot
 
