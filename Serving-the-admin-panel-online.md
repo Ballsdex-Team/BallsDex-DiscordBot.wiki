@@ -33,12 +33,25 @@ On Cloudflare, create a new configuration for your domain `example.com`. It will
 
 Once Cloudflare is ready, go to the DNS page, create an `A` record and redirect it to your server's IP. If you don't know your server's IP, you can run `curl http://ipinfo.io/ip`. Be sure to tick "Proxy" on.
 
+### Using HTTPS
+
+To have secure connections, it is highly recommended to have HTTPS connections. Luckily, Cloudflare can handle that for us.
+
+1. In Cloudflare's settings, open **SSL/TLS Overview** in the sidebar
+2. Next to "SSL/TLS encryption", click **Configure**
+3. Choose "Automatic". It should have at least "Flexible" mode on.
+
+If you want to have full end-to-end encryption, you can have a strict policy and generate your own certificates using `certbot`. [Tutorial](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-22-04)
+
+> [!WARNING]
+> Using unsecure HTTP to access your admin panel is dangerous. All traffic between you and the server is readable by anyone in-between, including passwords.
+
 ## Program requirements
 
-We are going to use the `nginx` program to handle the routing part, as well as `certbot` for getting HTTPS working. We will also need `pwgen` to generate our secret key. On Debian/Ubuntu, run this:
+We are going to use the `nginx` program to handle the routing part. We will also need `pwgen` to generate our secret key, and `acl` to configure proper permissions. On Debian/Ubuntu, run this:
 ```bash
 sudo apt update
-sudo apt install nginx certbot python3-certbot-nginx pwgen
+sudo apt install nginx pwgen acl
 ```
 
 If you are using a different distribution, look up your package manager to see how to install those dependencies.
@@ -52,54 +65,49 @@ Distributions have different firewall programs, but the most common one is `ufw`
 1. Disallow all incoming connections: `sudo ufw default deny incoming`
 2. Allow all outgoing connections: `sudo ufw default allow outgoing`
 3. Allow SSH connections: `sudo ufw allow OpenSSH`
-4. Allow HTTPS connections: `sudo ufw allow 'Nginx Full'`
-5. Disallow HTTP connections: `sudo ufw delete allow 'Nginx HTTP'`
-6. Enable ufw: `sudo ufw enable`
+4. Allow HTTP and HTTPS connections: `sudo ufw allow 'Nginx Full'`
+5. Enable ufw: `sudo ufw enable`
 
-If you do not have `ufw` on your system, look up what program is recommended for your distribution and allow ports 22 and 443.
+If you do not have `ufw` on your system, look up what program is recommended for your distribution and allow ports 22 and 80.
 
 # 3. Configure nginx
 
-Let's create a configuration file for Ballsdex. Assuming your domain name is `example.com`, run:
-```
-sudo nano /etc/nginx/sites-available/example.com
-```
+1. Grant nginx access to your files: `sudo setfacl -m g:www-data:rx $HOME`
 
-Assuming your Ballsdex instance is located at `/home/user/Ballsdex-DiscordBot`, write the following contents into the file:
+2. Locate where your bot's folder is located. Use `pwd` to print the full directory path, and copy it
 
-```nginx
-server {
-        listen 80;
-        listen [::]:80;
-        client_max_body_size 100m;
+3. Create a configuration file for Ballsdex. Assuming your domain name is `example.com`, run:
+   ```bash
+   sudo nano /etc/nginx/sites-available/example.com
+   ```
 
-        server_name example.com;  # Change this
+4. Write the following contents into the file:
+   ```nginx
+   server {
+           listen 80;
+           listen [::]:80;
+           client_max_body_size 100m;
 
-        location / {
-                proxy_set_header Host $http_host;
-                proxy_pass http://localhost:8000;  # if you have a different port number, change here
-        }
+           server_name example.com;  # TODO: change domain
 
-        # django doesn't serve static files with DEBUG=False
-        location ~ ^/(static|media)/ {
-                root /home/user/Ballsdex-DiscordBot/admin_panel;  # change the path here
-        }
-}
-```
+           location / {
+                   proxy_set_header Host $http_host;
+                   proxy_pass http://localhost:8000;  # if you have a different port number, change here
+           }
 
-Exit and save with Ctrl+X, `yes` and enter. Then run `sudo nginx -s reload` to instruct nginx to load the new configuration.
+           location ~ ^/(static|media)/ {
+                   root /home/user/BallsDex-DiscordBot/admin_panel;  # TODO: change the path of your bot's folder
+           }
+   }
+   ```
+   1. Change the `server_name` line to have your own domain
+   2. Change the `root` line such that the path points to the `admin_panel` folder
 
-# 4. Obtaining the HTTPS certificates
+5. Exit and save with Ctrl+X, `yes` and enter.
+6. Enable this configuration with `sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/` (replace `example.com` with your domain)
+7. Run `sudo nginx -s reload` to instruct nginx to load the new configuration.
 
-Let's run the following command to generate us certificates
-
-```
-sudo certbot --nginx -d example.com
-```
-
-Certbot will ask if you want to redirect HTTP to HTTPS, which I recommend to enable (2).
-
-# 5. Configuring the Ballsdex admin panel
+# 4. Configuring the Ballsdex admin panel
 
 We're slowly getting there! Now we just need to configure the last few bits on Ballsdex's side.
 
@@ -123,7 +131,7 @@ This `production.py` file should remain secret and never be pushed. It will be i
 
 > [!TIP]
 > Feel free to edit the `production.py` file to extend the configuration and add more settings, such as extensions or custom admin themes.\
-> Future updates will change settings in `base.py` and automatically apply to your configuration.
+> Future updates will change settings in `base.py` and `production_base.py` and automatically apply to your configuration.
 
 ## Telling Django about your settings
 
