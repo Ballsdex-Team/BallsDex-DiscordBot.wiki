@@ -12,6 +12,16 @@ The panel will then be accessible at http://localhost:8000
 
 Before using this panel, you must configure a way to login. You can either enable the "Login with Discord" button, or use accounts with a password (or both).
 
+## Using local accounts
+
+The easiest way to login is to create accounts with a login and a password.
+
+If you are using docker, first make sure the `admin-panel` service is running with `docker compose up -d admin-panel`, then run `docker compose exec admin-panel python3 manage.py createsuperuser` and follow the prompts.
+
+If you are not using docker, run `cd admin_panel && poetry run python3 manage.py createsuperuser` and follow the prompts.
+
+Then you can login using the chosen credentials. Additional accounts can be created from the admin panel.
+
 ## Using Discord OAuth2 (login with Discord)
 
 This will only let the bot owner access the admin panel when logged in, no need to remember any password.
@@ -36,16 +46,6 @@ You should now be good to go. Run `docker compose up -d admin-panel` to start th
 
 > [!IMPORTANT]
 > If the application is owned by a team, set `team-members-are-owners` to true in the config file, otherwise you won't get access.
-
-## Using local accounts
-
-If you do not wish to use Discord OAuth2, you can create manual accounts with a login and a password instead.
-
-If you are using docker, first make sure the `admin-panel` service is running with `docker compose up -d admin-panel`, then run `docker compose exec admin-panel python3 manage.py createsuperuser` and follow the prompts.
-
-If you are not using docker, run `cd admin_panel && poetry run python3 manage.py createsuperuser` and follow the prompts.
-
-Then you can login using the chosen credentials. Additional accounts can be created from the admin panel.
 
 # Using the panel
 
