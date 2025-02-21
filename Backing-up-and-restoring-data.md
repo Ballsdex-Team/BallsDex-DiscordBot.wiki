@@ -34,13 +34,13 @@ This will print a lot of lines such as `INSERT` or `ALTER TABLE`. Check the logs
 > [!WARNING]
 > **This only works if the database is completely empty!**
 > 
-> If you messed up and wish to reset the database to redo the import, follow [this]().
+> If you messed up and wish to reset the database to redo the import, follow [this](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Backing-up-and-restoring-data#wiping-the-database).
 
 ## Restoring a backup
 
 If you accidentally deleted something important, or your database became corrupted, you can restore a backup. They are located in the `pgbackups` folder.
 
-First, you must [wipe the database](). Then, locate the backup file you want to use (we will assume it's named `ballsdex-latest.sql.gz` and follow the instructions according to your OS.
+First, you must [wipe the database](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Backing-up-and-restoring-data#wiping-the-database). Then, locate the backup file you want to use (we will assume it's named `ballsdex-latest.sql.gz` and follow the instructions according to your OS.
 
 ### macOS/Linux
 
