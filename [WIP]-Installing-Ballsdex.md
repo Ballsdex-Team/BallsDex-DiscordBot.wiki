@@ -20,7 +20,7 @@ To run Ballsdex, we need Docker and git.
 
 > [!IMPORTANT]
 > Throughout this tutorial, you will need to type a lot of commands. You need to check each command's output and verify that it doesn't produce any error.\
-> If you suspect an error failed and errored, **do not keep going** and fix the errors first.
+> If you suspect a command failed and errored, **do not keep going** and fix the errors first.
 
 1. Type the following commands in your Linux terminal **one by one** to proceed.\
    You will be asked to type the password you have chosen earlier to continue. What your type will be hidden but don't worry, keep typing and press enter, it will work.
