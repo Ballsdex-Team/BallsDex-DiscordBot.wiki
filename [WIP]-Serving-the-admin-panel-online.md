@@ -1,1 +1,0 @@
-This page has been moved [here](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Serving-the-admin-panel-online) and is scheduled for deletion.
