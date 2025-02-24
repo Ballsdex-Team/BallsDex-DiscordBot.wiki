@@ -1,13 +1,75 @@
-# 1. Install requirements
+Ballsdex is an open source Discord bot for catching countryballs, which you can install yourself and customize!
 
-You need to install [Docker](https://www.docker.com/products/docker-desktop/) and [git](https://git-scm.com/downloads) on your computer.
+While it can run on all operating systems, it is highly recommended to host Ballsdex on Linux (macOS mostly works the same as well). The recommended distribution we will use through this tutorial is **Ubuntu 24.04**.
 
-When installing git, be sure to choose the option that says "Git from the command line and also for 3rd-party software". Leave the other options to their default values.
+## (Windows only) Installing WSL
+
+Windows can easily run Linux distributions thanks to [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for Linux). You must be running Windows 10 version 2004 and higher (Build 19041 and higher) or Windows 11.
+
+To install Ubuntu, press Win+X and click "PowerShell (administrator)" then run the following command:
+
+```ps
+wsl --install
+```
+
+This will take a while, and may require a restart of your PC. Once it is installed, search "Ubuntu" in Windows to open the Linux shell. You will be asked a password on first start.
+
+## 1. Install requirements
+
+To run Ballsdex, we need Docker and git.
 
 > [!IMPORTANT]
-> If you cannot install Docker, keep reading, you can run the bot without it but it's not recommended.
+> Throughout this tutorial, you will need to type a lot of commands. You need to check each command's output and verify that it doesn't produce any error.\
+> If you suspect a command failed and errored, **do not keep going** and fix the errors first.
 
-# 2. Create a Discord bot account
+1. Type the following commands in your Linux terminal **one by one** to proceed.\
+   You will be asked to type the password you have chosen earlier to continue. What your type will be hidden but don't worry, keep typing and press enter, it will work.\
+   *If your terminal doesn't let you paste text with Ctrl+V, try right clicking instead.*
+
+   ```bash
+   sudo apt update
+   sudo apt install -y git apt-transport-https ca-certificates curl software-properties-common
+   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+   sudo apt update
+   apt-cache policy docker-ce
+   sudo apt install -y docker-ce
+   ```
+
+   At this point, you should have Docker running.
+
+2. Verify that Docker is running with `sudo systemctl status docker`, you should have an output like this:
+   ```
+   ● docker.service - Docker Application Container Engine
+        Loaded: loaded (/lib/systemd/system/docker.service; enabled; vendor preset: enabled)
+        Active: active (running) since Fri 2022-04-01 21:30:25 UTC; 22s ago
+   TriggeredBy: ● docker.socket
+          Docs: https://docs.docker.com
+      Main PID: 7854 (dockerd)
+         Tasks: 7
+        Memory: 38.3M
+           CPU: 340ms
+        CGroup: /system.slice/docker.service
+                └─7854 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+   ```
+   Press `q` to exit this screen.
+
+3. Give your user the docker group. This will avoid having to use `sudo` every time you use Docker.
+   ```bash
+   sudo usermod -aG docker ${USER}
+   su - ${USER}
+   ```
+
+4. Verify Docker is working by running a test
+   ```bash
+   docker run hello-world
+   ```
+   You should see a welcome message from Docker if everything installed successfully!
+
+> [!NOTE]
+> If you are running macOS, you can use [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) instead.
+
+## 2. Create a Discord bot account
 
 You must first setup a Discord bot account. You can follow [discord.py's tutorial](https://discordpy.readthedocs.io/en/latest/discord.html) to create and invite your bot.
 
@@ -18,65 +80,42 @@ Once this is configured, you also **need to enable message content intent**. Go 
 > [!TIP]
 > You can fill the description of your application, it will appear under the "About me" section.
 
-# 3. Download the bot
+## 3. Download the bot
 
-## Windows
+Type the following command to download the latest version of the bot:
+```bash
+git clone https://github.com/laggron42/BallsDex-DiscordBot.git
+```
 
-1. Right-click in the place where you want to install the bot, for instance your desktop, and select "Git bash here".
+Then you can use the command `cd` to change directory and open the folder you just downloaded:
+```bash
+cd BallsDex-DiscordBot
+```
 
-2. Paste the following command:
-   ```
-   git clone https://github.com/laggron42/BallsDex-DiscordBot.git
-   ```
+From this point, every time you need to type commands for Ballsdex, **you must always open the bot's directory first**.
 
-A folder named `BallsDex-DiscordBot` should have appeared. If not, right-click and hit "Refresh".
+> [!TIP]
+> If you want to explore the files and folders with a graphical interface, you can use the following commands to bring up your system's explorer:
+> - Windows (WSL): `explorer.exe .`
+> - macOS: `open .`
+> - Linux: `xdg-open .`
+>
+> It will be useful later when we'll need to edit files. **Do not forget the trailing dot of each command**, otherwise it won't open the correct directory.
 
-## macOS/Linux
+## 4. Installing the bot
 
-1. Open the terminal app and navigate to the folder where you want to install the bot using the `cd` command. For instance, if you want to install the bot in your desktop, type `cd Desktop`.
-
-2. Paste the following command:
-   ```
-   git clone https://github.com/laggron42/BallsDex-DiscordBot.git
-   ```
-
-A folder named `BallsDex-DiscordBot` should have appeared.
-
-# 4. Installing the bot
-
-## With Docker (recommended)
-
-1. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-2. Make sure the bot is running by entering the `docker ps` command. If there is an error such as "Cannot connect to the Docker daemon", start Docker.
-3. Run `docker compose pull`. This will download a lot of components and may take some time, wait until it is done.
-4. Run `docker compose build`. This will also take some time, wait for the build to complete.
-5. Run `docker compose up bot` to generate the default configuration file. Skip this step if you already have a `config.yml` file. The following text should appear:
+1. Run `docker compose build`. This will also take some time, wait for the build to complete.
+2. Run `docker compose up bot` to generate the default configuration file. Skip this step if you already have a `config.yml` file. The following text should appear:
 
    ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
 
 The process should exit afterwards. If it doesn't, hit `Ctrl+C`.
 
-## Without Docker
+## 5. Configure the bot
 
-1. Install [PostgreSQL](https://www.postgresql.org/download/) and turn the server on.
-   - You must create a user and a database. You can use the command line tools or use a GUI like [pgAdmin](https://www.pgadmin.org/).
-2. Install [Python 3.13](https://www.python.org/downloads/) at least
-3. Install [poetry](https://python-poetry.org/docs/#installing-with-the-official-installer)
-4. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-5. Run `poetry install`
-6. To generate the configuration file, run `poetry run python3 -m ballsdex --reset-settings`. The following text should appear, and the process will exit:
+Open the new `config.yml` file with the editor of your choice. I recommend using [Visual Studio Code](https://code.visualstudio.com/) to get autocompletion and error highlighting. Once installed, you can run `code config.yml` to open VScode from your terminal (even in WSL).
 
-   ![image](https://user-images.githubusercontent.com/23153234/227784222-060decdf-87c0-46c8-a69c-1f339bf90d9e.png)
-
-# 5. Configure the bot
-
-Open the new `config.yml` file with the editor of your choice. I recommend using [Visual Studio Code](https://code.visualstudio.com/) to get autocompletion and error highlighting.
-
-> [!TIP]
+> [!NOTE]
 > In YAML files, everything after a `#` is a comment. Those lines are here to document and help you understand the possible values.
 
 1. Go back to the Discord developer portal and click "Reset Token" to obtain a new one. Copy and paste it right after `discord-token: `. Make sure that there is a space between `discord-token:` and your token, otherwise it will not work.
@@ -208,62 +247,31 @@ owners:
 
 Now we should be ready for the next part.
 
-# 6. Run the bot
+## 6. Run the bot
 
-## With Docker
+To start the bot, simply run `docker compose up`. This will both start the bot and the admin panel, while showing you the live logs. Wait until the line "Ballsdex bot is now ready" shows up, and the bot should be online!
 
-1. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-2. Run `docker compose up`. This will start all services and show the logs live in the console. If you close the console, the bot will be shut down.
-   - If you run `docker compose up -d`, you will be running in detached mode. You can close the window safely, and the bot will continue running. You can use `docker compose logs -f` to view the logs.
+To shut down the bot, use Ctrl+C.
 
-### Shutdown or restart the bot
+### Detached mode
 
-1. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-2. Type `docker compose down` and wait for all services to go down.
-3. If you're restarting, simply type `docker compose up --build`. **Do not use `docker compose restart` as it does not reload some elements.**
+You will notice that the command above blocks your terminal. You can also run the bot in detached mode with `docker compose up -d` which allows you to keep using the terminal afterwards.
 
-## Without Docker
+In this mode, you can use `docker compose logs -f` to view the live logs (Ctrl+C to exit). You can also specify containers to filter which logs you want to see, like `docker compose logs -f bot` or `docker compose logs -f admin-panel`.
 
-1. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-2. Run `poetry shell`
-3. Export the `BALLSDEXBOT_DB_URL` environment var so that it points to your PostgreSQL server in this format: `postgres://user:password@localhost:5432/database`
-   - On PowerShell, run `$Env.BALLSDEXBOT_DB_URL = 'postgres://user:password@localhost:5432/database'`
-   - On Linux/macOS/WSL, run `export BALLSDEXBOT_DB_URL='postgres://user:password@localhost:5432/database'`
-4. Start the bot with `python3 -m ballsdex`.
-   - You can look for additional starting options by running `python3 -m ballsdex -h`, there's a full CLI available!
-5. In another terminal, repeat steps 1 to 3 and start the admin panel with `python3 -m uvicorn ballsdex.core.admin:_app`
+To shut down the bot in this mode, run `docker compose down`.
 
-### Shutdown or restart the bot
+## 7. Updating the bot
 
-Just hit `Ctrl+C` and run the last command again.
+1. Run `git pull` and wait for the changes to be pulled.
+   - If you encounter an error, which may happen when you're editing the source files, run `git reset --hard HEAD` to reset all changes done, then run `git pull` again. Note that it will reset any changes you may have.
+2. Fully shut down the bot with `docker compose down` (even if you used Ctrl+C before!)
+3. Rebuild the bot with `docker compose build`
+4. Start again with `docker compose up` (or `docker compose up -d` in detached)
+5. Verify that no error happens while the bot starts!
 
-# 7. Updating the bot
+---
 
-Note: this only works for git installs. If you installed using a downloaded zip file, [migrate to a git install now](https://github.com/laggron42/BallsDex-DiscordBot/wiki/Migrating-to-a-git-install).
+Even if your bot is online, there are no countryballs yet, they need to be added through the administration panel, your tool to control the bot's content.
 
-1. Open a command prompt and navigate to the bot's folder
-   - **Windows:** Open the folder, then in the explorer's navigation bar, write "powershell"
-   - **macOS/Linux:** Open the terminal and use `cd <folder>` to navigate (for instance `cd Desktop/BallsDex-DiscordBot`)
-2. Run `git pull` and wait for the changes to be pulled.
-   - If you encounter an error, which may happen when you're editing the source files, run `git reset --hard HEAD` to reset all changes done, then run `git pull` again
-   - Note, if you do run `git reset` - it will reset any changes you may have. Be cautious of this.
-
-Next, build the bot and restart it following your case:
-
-## With Docker
-
-1. Reboot with `docker compose down` then `docker compose up --build`
-
-> [!WARNING]
-> It is important that you use the `--build` option to properly download any new requirement.
-
-## Without Docker
-
-1. Check for new requirements by running `poetry install`
-2. Shut down the bot with Ctrl+C, and restart the same way as usual
+**The next step of this tutorial is here: https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Using-the-new-admin-panel**
