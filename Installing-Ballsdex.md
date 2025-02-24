@@ -6,6 +6,9 @@ While it can run on all operating systems, it is highly recommended to host Ball
 
 Windows can easily run Linux distributions thanks to [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows Subsystem for Linux). You must be running Windows 10 version 2004 and higher (Build 19041 and higher) or Windows 11.
 
+> [!WARNING]
+> You need about 30GB of free space on your main disk. Check now that you have enough space.
+
 To install Ubuntu, press Win+X and click "PowerShell (administrator)" then run the following command:
 
 ```ps
