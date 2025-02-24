@@ -2,6 +2,8 @@
 
 ### [Installing Ballsdex](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Installing-Ballsdex)
 
+### [Dockerless install (for advanced users!)](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Installing-Ballsdex-without-Docker)
+
 # Admin panel
 
 ### [Getting started with the admin panel](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Using-the-new-admin-panel)
