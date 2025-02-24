@@ -16,6 +16,8 @@
 
 ### [Migrating to a git install](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Migrating-to-a-git-install)
 
+### [Migrating from Windows to WSL](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Migrating-from-Windows-to-WSL)
+
 ### [Backups and transfers](https://github.com/Ballsdex-Team/BallsDex-DiscordBot/wiki/Backing-up-and-restoring-data)
 
 ## Discord server
