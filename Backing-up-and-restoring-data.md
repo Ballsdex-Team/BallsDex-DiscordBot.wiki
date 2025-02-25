@@ -26,7 +26,7 @@ This will generate a file `data-dump.sql` which you need to preserve, containing
 
 ### Importing a database dump
 
-- With Docker: `docker compose up -d postgres-db && cat data-dump.sql | docker compose exec -T psql -U ballsdex ballsdex`
+- With Docker: `docker compose up -d postgres-db && cat data-dump.sql | docker compose exec -T postgres-db psql -U ballsdex ballsdex`
 - Without Docker: `psql -U ballsdex ballsdex -f data-dump.sql`
 
 This will print a lot of lines such as `INSERT` or `ALTER TABLE`. Check the logs to ensure no errors were produced.
@@ -44,14 +44,14 @@ First, you must [wipe the database](https://github.com/Ballsdex-Team/BallsDex-Di
 
 ### macOS/Linux
 
-- With Docker: `docker compose up -d postgres-db && zcat ballsdex-latest.sql.gz | docker compose exec -T psql -U ballsdex ballsdex`
+- With Docker: `docker compose up -d postgres-db && zcat ballsdex-latest.sql.gz | docker compose exec -T postgres-db psql -U ballsdex ballsdex`
 - Without Docker: `zcat ballsdex-latest.sql.gz | psql -U ballsdex ballsdex`
 
 ### Windows
 
 Open the `ballsdex-latest.sql.gz` using [7zip](https://www.7-zip.org/) and extract the resulting `.sql` file. Move it to your bot's folder, then:
 
-- With Docker: `docker compose up -d postgres-db && cat data-dump.sql | docker compose exec -T psql -U ballsdex ballsdex`
+- With Docker: `docker compose up -d postgres-db && cat data-dump.sql | docker compose exec -T postgres-db psql -U ballsdex ballsdex`
 - Without Docker: `psql -U ballsdex ballsdex -f data-dump.sql`
 
 ## Wiping the database
