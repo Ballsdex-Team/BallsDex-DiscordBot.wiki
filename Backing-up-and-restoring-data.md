@@ -5,6 +5,8 @@ There are 4 places where data unique to your bot is stored:
 - All data is stored in a PostgreSQL database
 - Automatic backups of the database are available in `pgbackups`
 
+# THIS GUIDE IS OUT OF DATE, USE https://wiki.ballsdex.com/selfhosting/misc/backup-and-transfers/
+
 ## Manual backups/transfers
 
 This is if you want to proceed to a complete backup of everything, or transfer your bot to a different machine.
