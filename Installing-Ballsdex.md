@@ -107,6 +107,16 @@ From this point, every time you need to type commands for Ballsdex, **you must a
 
 ## 4. Installing the bot
 
+> [!IMPORTANT]
+> If you are installing the bot for the first time, there is an additional step to perform!
+> 
+> Open `docker-compose.yml`, look for the line that says `image: postgres` (line 73) and add `:17` at the end:
+> ```diff
+> -     image: postgres
+> +     image: postgres:17
+> ```
+> This will stay until Ballsdex 3.0.
+
 1. Run `docker compose build`. This will also take some time, wait for the build to complete.
 2. Run `docker compose up bot` to generate the default configuration file. Skip this step if you already have a `config.yml` file. The following text should appear:
 
