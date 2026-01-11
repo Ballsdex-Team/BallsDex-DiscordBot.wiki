@@ -1,3 +1,10 @@
+> [!CAUTION]
+> **This guide is outdated, new documentation here: https://wiki.ballsdex.com/**
+> 
+> The documentation is left if you wish to install Ballsdex 2.X. Basic security support will be provided, new features will only be on Ballsdex 3.0.
+
+***
+
 The recommended way to run Ballsdex is using Docker, but you may have reasons to run it without this dependency.
 
 This install method is supported but only recommended for the advanced users, there are a lot of additional steps and dependencies to manage yourself.
