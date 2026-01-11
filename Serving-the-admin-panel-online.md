@@ -1,3 +1,10 @@
+> [!CAUTION]
+> **This guide is outdated, new documentation here: https://wiki.ballsdex.com/**
+> 
+> The documentation is left if you wish to install Ballsdex 2.X. Basic security support will be provided, new features will only be on Ballsdex 3.0.
+
+***
+
 If you want to leverage your experience and be able to access your admin panel from anywhere and share it with your staff, you can host it on a server and expose it to the internet! It's not an easy process but I will try to guide you there.
 
 # 1. Requirements
