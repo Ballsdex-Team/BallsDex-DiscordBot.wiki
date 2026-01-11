@@ -1,3 +1,10 @@
+> [!CAUTION]
+> **This guide is outdated, new documentation here: https://wiki.ballsdex.com/**
+> 
+> The documentation is left if you wish to install Ballsdex 2.X. Basic security support will be provided, new features will only be on Ballsdex 3.0.
+
+***
+
 Ballsdex is an open source Discord bot for catching countryballs, which you can install yourself and customize!
 
 While it can run on all operating systems, it is highly recommended to host Ballsdex on Linux (macOS mostly works the same as well). The recommended distribution we will use through this tutorial is **Ubuntu 24.04**.
