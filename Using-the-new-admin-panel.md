@@ -1,3 +1,10 @@
+> [!CAUTION]
+> **This guide is outdated, new documentation here: https://wiki.ballsdex.com/**
+> 
+> The documentation is left if you wish to install Ballsdex 2.X. Basic security support will be provided, new features will only be on Ballsdex 3.0.
+
+***
+
 Ballsdex now uses Django to power its admin panel. It is a much more powerful, stable and efficient system than the old fastapi admin panel.
 
 # Starting the panel
